@@ -40,6 +40,7 @@ func loadDB() *mysql.Config {
 	cfg.DBName = env("DB_NAME", "article")
 	cfg.ParseTime = true
 	cfg.MultiStatements = true
+	cfg.ClientFoundRows = true // update with unchanged data must not count as not found
 
 	return cfg
 }

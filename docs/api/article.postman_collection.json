@@ -1,0 +1,117 @@
+{
+  "info": {
+    "name": "Sharing Vision - Article",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    },
+    {
+      "key": "article_id",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Article",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/article/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar REST API dengan Golang\",\n  \"content\": \"This article explains how to build a simple REST API with Go and MySQL. This article explains how to build a simple REST API with Go and MySQL. This article explains how to build a simple REST API with Go and MySQL. This article explains how to build a simple REST API with Go and MySQL.\",\n  \"category\": \"Programming\",\n  \"status\": \"publish\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List Article",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/article/10/0"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const list = pm.response.json();",
+              "if (list.length) pm.collectionVariables.set('article_id', list[list.length - 1].id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Article",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/article/{{article_id}}"
+      }
+    },
+    {
+      "name": "Update Article",
+      "request": {
+        "method": "PUT",
+        "url": "{{base_url}}/article/{{article_id}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Belajar REST API Golang (diperbarui)\",\n  \"content\": \"This article explains how to build a simple REST API with Go and MySQL. This article explains how to build a simple REST API with Go and MySQL. This article explains how to build a simple REST API with Go and MySQL. This article explains how to build a simple REST API with Go and MySQL.\",\n  \"category\": \"Programming\",\n  \"status\": \"draft\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Delete Article",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/article/{{article_id}}"
+      }
+    },
+    {
+      "name": "Create Article - Validation Error",
+      "request": {
+        "method": "POST",
+        "url": "{{base_url}}/article/",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Short\",\n  \"content\": \"Short\",\n  \"category\": \"ab\",\n  \"status\": \"unknown\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

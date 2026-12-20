@@ -74,6 +74,42 @@ Untuk menghapus tabel `posts` beserta isinya:
 go run ./cmd/migrate down
 ```
 
+## Soal 3 dan 4: API article dan validasi
+
+Setelah database siap (soal 1 atau 2), jalankan dari root project:
+
+```bash
+set -a; source .env; set +a
+go run ./cmd/api
+```
+
+API jalan di http://localhost:8000 (atau sesuai `APP_PORT`).
+
+| Method | URL                         | Keterangan         | Sukses     |
+|--------|-----------------------------|--------------------|------------|
+| POST   | `/article/`                 | Membuat article    | 201 `{}`   |
+| GET    | `/article/{limit}/{offset}` | List dengan paging | 200 array  |
+| GET    | `/article/{id}`             | Detail article     | 200 object |
+| PUT    | `/article/{id}`             | Mengubah article   | 200 `{}`   |
+| DELETE | `/article/{id}`             | Menghapus permanen | 200 `{}`   |
+
+Body untuk POST dan PUT, semua field wajib:
+
+| Field      | Aturan                              |
+|------------|-------------------------------------|
+| `title`    | 20 sampai 200 karakter              |
+| `content`  | minimal 200 karakter                |
+| `category` | 3 sampai 100 karakter               |
+| `status`   | `publish`, `draft`, atau `thrash`   |
+
+Input tidak valid dibalas 400, article tidak ditemukan 404.
+
+## Soal 5: Postman Collection
+
+Import [docs/api/article.postman_collection.json](docs/api/article.postman_collection.json),
+lalu jalankan request berurutan. Request list menyimpan id article terakhir di halaman itu
+ke variable `article_id`, yang dipakai request detail, update, dan delete.
+
 ## Stop
 
 ```bash
